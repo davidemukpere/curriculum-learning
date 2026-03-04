@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --cpus-per-task 2
+#SBATCH --output="/path/to/slurm_logs/%j.log"
+#SBATCH --error="/path/to/slurm_logs/%j.log"
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=user@example.com
+#SBATCH -p gpu
+
+# Example Slurm script: set paths and partition above, then e.g.:
+#   sbatch scripts/run_experiment --env reach --sampler vds_her --n-episodes 20000
+
+hostname
+source /path/to/miniconda3/bin/activate /path/to/miniconda3/envs/curriculum
+
+echo "Running: python -u -m curriculum.main --log-dir /path/to/logs ${@:1}"
+python -u -m curriculum.main --log-dir /path/to/logs --slurm-jobid ${SLURM_JOB_ID} "${@:1}"
